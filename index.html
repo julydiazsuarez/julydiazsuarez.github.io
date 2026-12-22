@@ -298,7 +298,7 @@ footer{padding-block:24px 84px;font-size:15px;color:var(--mute)}
 <h3>Fitting a wide trailer on a phone</h3>
 <div class="fig fv"><figure><img src="media/c4a.jpg" alt="Vertical test: the guest's head is cut off at the edge" width="480" height="853" loading="lazy"><figcaption>Without the rules</figcaption></figure><figure><img src="media/c4b.jpg" alt="Final vertical: the whole head is in frame" width="480" height="853" loading="lazy"><figcaption>Final</figcaption></figure><figure><img src="media/c4c.jpg" alt="Vertical test: the guest's face runs out of the frame" width="480" height="853" loading="lazy"><figcaption>Without the rules</figcaption></figure><figure><img src="media/c4d.jpg" alt="Final vertical: the whole face is in frame, with the caption below" width="480" height="853" loading="lazy"><figcaption>Final</figcaption></figure></div>
 <dl><div><dt>Problem</dt><dd>Crop a wide trailer for a phone and it breaks. Heads get cut off, captions land on faces and the camera shows behind the animations.</dd></div><div><dt>Approach</dt><dd>Plan and test the framing before touching the edit.</dd></div><div><dt>What I did</dt><dd>I set the rules: whole head in frame, captions below the chin, animations never cropped. Scripts then measure every head and list each error. When a camera edge still got through on one trailer, I added a second check on the exported file.</dd></div><div><dt>Result</dt><dd>A test version without the rules had 38 errors, and the planned one had none. I have used it for six vertical versions of three trailers.</dd></div></dl>
-<p class="rol"><b>My part:</b> rules, corrections and final review. Claude wrote the scripts. <b>Tools:</b> Premiere Pro, Python, MediaPipe.</p>
+<p class="rol"><b>My part:</b> rules, corrections and final review. Claude wrote the scripts. <b>Tools:</b> Premiere Pro, Claude.</p>
 </article>
 </section>
 
@@ -316,16 +316,16 @@ footer{padding-block:24px 84px;font-size:15px;color:var(--mute)}
 <h2 class="gl" data-t="How I work with AI">How I work with AI</h2>
 <p>In one 18-day stretch I finished three trailers in English and Spanish, each in horizontal and vertical. Every correction I make becomes a rule for the next one.</p>
 <div class="nums"><div><b>3</b><span>trailers</span></div><div><b>12</b><span>finished versions</span></div><div><b>18</b><span>days</span></div></div>
-<div class="step"><b>Find the story</b><p><em>Me</em>I choose the hook, what is at stake and the closing question, and cut the speech in Premiere.</p><p><em>AI</em>Whisper transcribes an hour of audio in one to two minutes. Claude reads all of it and suggests options.</p></div>
+<div class="step"><b>Find the story</b><p><em>Me</em>I choose the hook, what is at stake and the closing question, and cut the speech in Premiere.</p><p><em>AI</em>Transcribes an hour of audio in one to two minutes. Claude reads all of it and suggests options.</p></div>
 <div class="step"><b>Make the shots</b><p><em>Me</em>I set the idea, the references and the limits, then correct each version.</p><p><em>AI</em>Seedance and Magnific generate the realistic shots. Claude writes the After Effects scripts for the drawn ones.</p></div>
 <div class="step"><b>Caption</b><p><em>Me</em>I adjust position, size and emphasis until each phrase reads well.</p><p><em>AI</em>Scripts time every word in both languages and apply the rules from earlier trailers.</p></div>
 <div class="step"><b>Check</b><p><em>Me</em>I watch the whole file and decide if it is ready for the team.</p><p><em>AI</em>Scripts measure faces, captions and cuts, and list every error before I export.</p></div>
 <h3 class="th">Tools</h3>
 <dl class="tools">
-<div><dt>Video and images</dt><dd>Magnific, Seedance, Midjourney, Runway, Pika, ChatGPT</dd></div>
+<div><dt>Video and images</dt><dd>Magnific, Higgsfield, Seedance, Midjourney, Runway, ChatGPT</dd></div>
 <div><dt>Voice and music</dt><dd>ElevenLabs, Suno, Adobe Podcast</dd></div>
-<div><dt>Scripts and analysis</dt><dd>Claude, ChatGPT, Kimi, Whisper, MediaPipe, Python</dd></div>
-<div><dt>Editing and motion</dt><dd>After Effects, Premiere Pro, FFmpeg</dd></div>
+<div><dt>Scripts and analysis</dt><dd>Claude, ChatGPT</dd></div>
+<div><dt>Editing and motion</dt><dd>After Effects, Premiere Pro</dd></div>
 </dl>
 </section>
 
