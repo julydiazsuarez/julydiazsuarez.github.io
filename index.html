@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>July Díaz Suárez, motion designer and video editor</title>
+<meta name="description" content="Podcast trailers and motion design made with AI and After Effects. Based in Barcelona.">
+<meta name="theme-color" content="#141414">
+<meta property="og:title" content="July Díaz Suárez, motion designer and video editor">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://julydiazsuarez.github.io/">
+<meta property="og:image" content="https://julydiazsuarez.github.io/media/reel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://julydiazsuarez.github.io/">
+<meta property="og:description" content="Podcast trailers and motion design made with AI and After Effects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M6 9h13v6H6zM12 18h14v6H12z' fill='%23f3d58a'/%3E%3Cpath d='M21 4v24' stroke='%23c3262c' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--dark:#141414;--bone:#efede9;--ink:#141414;--mute:#a9a5a0;--tape:#c3262c;--gold:#f3d58a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--dark);color:var(--bone);font:17px/1.55 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.g{padding-inline:max(5vw,16px)}
+h1,h2,h3{font-stretch:118%;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,48px);line-height:1.06;font-weight:700}
+h3{font-size:clamp(22px,2.1vw,30px);line-height:1.12;font-weight:650}
+p{margin:0;max-width:62ch}
+video{display:block;width:100%;background:#0d0d0d;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;background:var(--bone);color:var(--ink);font-weight:650;font-size:16px;line-height:1;text-decoration:none}
+.btn:hover{background:#fff}
+
+/* Hero: particles that turn into drawings from the trailers */
+.hero{position:relative;height:100svh;min-height:560px;display:flex;flex-direction:column;overflow:hidden}
+#dots{position:absolute;inset:0;width:100%;height:100%}
+.hero nav,.hero .base{position:relative;pointer-events:none}
+.hero a{pointer-events:auto}
+nav{display:flex;flex-wrap:wrap;gap:0 26px;justify-content:flex-end;padding-block:14px}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.base{margin-top:auto;padding-bottom:clamp(20px,3.4vh,40px)}
+h1{font-size:clamp(46px,9.5vw,206px);line-height:.95;font-weight:750;letter-spacing:-.022em;white-space:nowrap}
+h1 span{display:inline-block}
+h1 .w span{animation:wide 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*28ms)}
+@keyframes wide{from{font-stretch:75%;opacity:0;transform:translateY(.35em)}to{font-stretch:118%;opacity:1;transform:none}}
+.say{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;margin-top:clamp(14px,2vh,24px)}
+.say p{font-size:clamp(17px,1.35vw,21px);max-width:46ch}
+.say div{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+
+/* Showreel and its editing timeline */
+#reel{padding-block:28px clamp(48px,7vh,90px)}
+.deck{width:min(100% - max(10vw,32px),(100svh - 285px)*16/9);min-width:min(100% - 32px,640px);margin-inline:auto}
+.rh{display:flex;flex-wrap:wrap;gap:4px 32px;align-items:baseline;justify-content:space-between;margin-bottom:16px;contain:layout}
+.rh h2{font-stretch:calc(84% + var(--k,0)*41%)}
+.screen{position:relative;aspect-ratio:16/9}
+.screen video{height:100%}
+#big{position:absolute;left:50%;top:50%;translate:-50% -50%;min-height:64px;padding:0 32px;font-size:20px;box-shadow:0 8px 40px #0008}
+.tl{position:relative;margin-top:10px;user-select:none;touch-action:pan-y;cursor:pointer}
+.v1{position:relative;height:clamp(40px,5vw,64px)}
+.v1 i{position:absolute;top:0;bottom:0;background:url(media/strip.jpg);border-left:1px solid var(--dark);opacity:.5;transition:opacity .15s}
+.v1 i.on,.v1 i:hover{opacity:1}
+.a1{display:block;width:100%;height:44px;margin-top:3px}
+.ph{position:absolute;top:-6px;bottom:-2px;left:0;width:2px;background:var(--tape);pointer-events:none}
+.ph::before{content:"";position:absolute;top:-2px;left:-6px;border:7px solid transparent;border-top:9px solid var(--tape)}
+.tr{display:flex;gap:20px;align-items:center;margin-top:8px;font-variant-numeric:tabular-nums}
+#pp{border:0;background:none;padding:10px 0;min-width:120px;text-align:left;font-weight:650;text-decoration:underline;text-underline-offset:5px}
+
+/* Work: every project arrives with an edit transition */
+#work{position:relative;padding-block:clamp(40px,6vw,90px)}
+.shots{display:grid;gap:clamp(52px,7vw,100px)}
+.shot h3{margin:18px 0 10px}
+.shot p+p{margin-top:12px;color:var(--mute)}
+.strip{display:none}
+#work.cut{padding:0;height:calc(var(--n)*78vh + 100vh)}
+.cut .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.cut .shots{position:relative;flex:1;display:block}
+.cut .shot{position:absolute;inset:0;display:grid;grid-template-columns:min(66vw,(100vh - 170px)*16/9) minmax(230px,1fr);gap:clamp(28px,3vw,56px);align-content:center;align-items:end;padding-inline:max(3vw,16px);visibility:hidden}
+.cut .shot.on,.cut .shot.out{visibility:visible}
+.cut .shot.on{z-index:2}
+.cut .shot h3{margin-top:0;font-size:clamp(24px,2.4vw,38px)}
+.cut .strip{display:flex;gap:2px;padding:0 max(3vw,16px) 22px;z-index:3}
+.strip button{position:relative;flex:1;height:52px;padding:0 10px;border:0;background:#262524;color:var(--mute);font-size:14px;line-height:1.15;text-align:left;overflow:hidden}
+.strip button::before{content:"";position:absolute;inset:0;background:var(--tape);transform:scaleX(var(--p,0));transform-origin:left}
+.strip button span{position:relative}
+.strip button:hover{color:#fff}
+.strip button[aria-current]{color:#fff}
+
+/* Case studies and results */
+.case{margin-top:clamp(44px,5vw,72px);padding-top:26px;border-top:2px solid var(--ink);scroll-margin-top:8px}
+.case h3{font-size:clamp(26px,3vw,42px);max-width:24ch}
+.fig{display:grid;gap:14px 10px;margin:26px 0 24px}
+.f5{grid-template-columns:repeat(5,minmax(0,1fr))}.f4{grid-template-columns:repeat(4,minmax(0,1fr))}.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fv{grid-template-columns:repeat(2,minmax(0,1fr)) 10px repeat(2,minmax(0,1fr));max-width:820px}.fv figure:nth-child(3){grid-column:4}
+.fig figure{margin:0}.fig img{display:block;width:100%;height:auto;background:#141414}
+.fig figcaption{margin-top:7px;font-size:15px;line-height:1.3}
+.js .fig img{clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.6,0,.1,1)}
+.js .fig.go img{clip-path:inset(0)}
+.fig figure:nth-child(2) img{transition-delay:.12s}.fig figure:nth-child(3) img{transition-delay:.24s}.fig figure:nth-child(4) img{transition-delay:.36s}.fig figure:nth-child(5) img{transition-delay:.48s}
+.case dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 32px;margin:0}
+.case dt{font-weight:650;color:var(--tape)}.case dd{margin:4px 0 0}
+@media(min-width:1101px){#case-vertical{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:clamp(32px,4vw,64px)}#case-vertical h3,#case-vertical .rol{grid-column:1/-1;max-width:none}#case-vertical dl{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;margin-top:22px}}
+#cases>p{max-width:none}
+.rol{margin-top:22px;max-width:none;font-size:16px}
+.res{padding-block:clamp(56px,7vw,110px)}
+.big b{display:block;font-size:clamp(54px,14.6vw,250px);line-height:.9;font-stretch:118%;font-weight:750;letter-spacing:-.045em;color:var(--gold);margin-left:-.035em}
+
+.big h2{margin-top:clamp(20px,3.4vw,58px);font-size:clamp(24px,2.6vw,38px);max-width:26ch}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px clamp(32px,6vw,96px);margin-top:44px;align-items:start}
+.res table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.res th,.res td{padding:14px 0;border-bottom:1px solid #3a3836;text-align:right;vertical-align:baseline;font-weight:400}
+.res th:first-child{text-align:left}.res thead th{color:var(--mute);font-size:15px;padding-top:0}
+.res tbody th{font-size:clamp(18px,1.7vw,24px);font-weight:650}.res tbody th span{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+.res td a{display:inline-block;padding:6px 0 6px 12px;font-size:clamp(17px,1.5vw,21px);text-underline-offset:5px}
+blockquote{margin:0;font-size:clamp(24px,2.3vw,34px);line-height:1.2;font-weight:600;font-stretch:108%;text-wrap:balance}
+cite{display:block;margin-top:12px;font-size:15px;font-style:normal;font-weight:400;font-stretch:100%;color:var(--mute)}
+blockquote+p{margin-top:26px}.nota{margin-top:20px;font-size:15px;color:var(--mute)}
+
+/* Process */
+.light{background:var(--bone);color:var(--ink);padding-block:clamp(56px,7vw,110px)}
+.light>p{font-size:18px;margin-top:16px}
+.light :focus-visible{outline-color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:44px 0 52px}
+.nums b{display:block;font-size:clamp(46px,9vw,132px);line-height:.92;font-stretch:125%;font-weight:750;letter-spacing:-.04em}
+.nums span{display:block;margin-top:10px}
+.step{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr);gap:8px 36px;padding-block:20px;border-top:2px solid var(--ink)}
+.step b{font-size:20px;font-stretch:112%}
+.step em{display:block;font-style:normal;font-weight:650;color:var(--tape)}
+.th{margin-top:52px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 36px;margin:20px 0 0}
+.tools dt{font-weight:650;color:var(--tape)}
+.tools dd{margin:4px 0 0;font-size:19px;line-height:1.4}
+
+/* About and career, drawn as an editing timeline */
+.about{padding-block:clamp(56px,7vw,110px)}
+.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px 56px}
+.me p+p{margin-top:14px}
+.cv{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.car{list-style:none;margin:56px 0 0;padding:0}
+.car li{padding-block:14px;border-top:1px solid #3a3836}
+.car b{font-size:18px;font-weight:650}
+.car span{display:block;color:var(--mute);line-height:1.35}
+.car i{font-style:normal}
+@media(min-width:1180px){
+.car{position:relative;isolation:isolate;height:566px;padding-top:34px}
+.car li{position:absolute;left:calc((var(--a) - 2013)/14*100%);width:calc((var(--b) - var(--a))/14*100%);top:calc(34px + var(--l)*88px);padding:0;border:0;white-space:nowrap}
+.car li::before{content:"";display:block;height:26px;background:var(--c,var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.6,0,.1,1) calc((var(--a) - 2013)*70ms)}
+.car.go li::before{transform:none}
+.car b{font-size:16px}.car span{font-size:15px}.car i{display:none}
+.car li div{margin-top:5px;width:max-content;line-height:1.3}
+.car li.r div{position:absolute;right:0;text-align:right}
+.car .yr{left:calc((var(--a) - 2013)/14*100%);top:0;bottom:0;width:auto;color:var(--mute);font-size:14px;padding:4px 0 0 6px;border-left:1px solid #2f2d2b;z-index:-1}
+.car .yr::before{display:none}
+.car .now{display:block;left:0;top:0;bottom:0;width:2px;background:var(--tape);pointer-events:none;z-index:-1}
+.car .now::before{display:none}
+.car .now span{position:absolute;top:-24px;left:-20px;color:#fff;font-weight:650;font-size:15px;font-variant-numeric:tabular-nums}
+}
+@media(max-width:1179px){.car .yr,.car .now{display:none}}
+
+.contact{background:var(--tape);color:#fff;padding-block:clamp(52px,6vw,96px)}
+.contact .mail{display:block;width:fit-content;margin:22px 0 26px;font-size:clamp(20px,4.6vw,76px);line-height:1.1;font-weight:700;font-stretch:108%;letter-spacing:-.02em;text-underline-offset:.12em;text-decoration-thickness:.05em;overflow-wrap:anywhere}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:19px}
+footer{padding-block:24px 84px;font-size:15px;color:var(--mute)}
+#snd{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:9;box-shadow:0 0 0 2px var(--dark)}
+#snd.up{bottom:92px}
+#snd.no{visibility:hidden}
+
+/* Glitch on headings, once, when they come into view */
+.gl{position:relative}
+.gl.go::before,.gl.go::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;pointer-events:none;animation:gl .46s steps(1) both}
+.gl.go::before{color:#ff4b4b;--x:-.09em}
+.gl.go::after{color:#48e0e6;--x:.09em;animation-delay:.04s}
+.gl.go{animation:jit .46s steps(1)}
+@keyframes gl{0%{clip-path:inset(8% 0 62% 0);transform:translateX(var(--x))}20%{clip-path:inset(55% 0 12% 0);transform:translateX(calc(var(--x)*-1.6))}40%{clip-path:inset(30% 0 48% 0);transform:translateX(calc(var(--x)*2))}60%{clip-path:inset(72% 0 4% 0);transform:translateX(calc(var(--x)*-1))}80%{clip-path:inset(12% 0 74% 0);transform:translateX(var(--x))}100%{clip-path:inset(100% 0 0 0)}}
+@keyframes jit{0%{translate:-.05em 0}25%{translate:.06em 0}50%{translate:-.03em 0}75%,100%{translate:0 0}}
+
+@media(max-width:1100px){.case dl{grid-template-columns:repeat(2,minmax(0,1fr))}.f5{grid-template-columns:repeat(3,minmax(0,1fr))}.f4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.me,.step{grid-template-columns:minmax(0,1fr)}.step{gap:10px}h1{font-size:15.4vw;white-space:normal;line-height:1.04}}
+@media(max-width:560px){.case dl{grid-template-columns:minmax(0,1fr);gap:16px}.f5,.f3{grid-template-columns:repeat(2,minmax(0,1fr))}.f5 figure:first-child,.f3 figure:first-child{grid-column:1/-1}.fv{grid-template-columns:repeat(2,minmax(0,1fr))}.fv figure:nth-child(3){grid-column:auto}}
+@media(max-width:480px){.nr{display:none}.tools{grid-template-columns:minmax(0,1fr)}nav{justify-content:space-between;gap:0 12px}.nums{gap:12px}.nums span{font-size:15px;line-height:1.3}.a1{height:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}h1 .w span,.gl.go,.gl.go::before,.gl.go::after{animation:none}.gl.go::before,.gl.go::after{display:none}.car li::before{transition:none;transform:none}.js .fig img{clip-path:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+<canvas id="dots" aria-hidden="true"></canvas>
+<nav class="g" aria-label="Main"><a href="#reel" class="nr">Reel</a><a href="#work">Work</a><a href="#cases">Cases</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="g base">
+<h1 id="name">July Díaz Suárez</h1>
+<div class="say"><p>Motion designer and video editor in Barcelona. I make podcast trailers with AI and After Effects. Four of them open episodes with more than a million views in total.</p>
+<div><a class="btn" href="#reel" id="go">Play the reel</a><a href="cv/July_Diaz_Suarez_CV_EN.pdf">CV in PDF</a></div></div>
+</div>
+</header>
+
+<main>
+<section id="reel">
+<div class="deck">
+<div class="rh"><h2 class="beat">Showreel</h2><p>44 seconds, cut to the beat. Pick a clip to jump to it.</p></div>
+<div class="screen"><video id="rv" src="media/reel.mp4" poster="media/reel.jpg" muted loop playsinline preload="metadata" aria-label="Showreel with music: brains, robots, galaxies, proteins and headlines animated for podcast trailers"></video><button class="btn" id="big" type="button">Play with sound</button></div>
+<div class="tl" id="tl" tabindex="0" role="slider" aria-label="Reel timeline" aria-valuemin="0" aria-valuemax="44" aria-valuenow="0"><div class="v1"></div><canvas class="a1"></canvas><span class="ph"></span></div>
+<div class="tr"><button id="pp" type="button">Pause</button><span id="tc">00:00</span><span id="cn"></span></div>
+</div>
+</section>
+
+<section id="work">
+<h2 class="vh">Work</h2>
+<div class="stage">
+<div class="shots g">
+<article class="shot" data-n="Galaxy" data-k="zoom">
+<video src="media/galaxy.mp4" poster="media/galaxy.jpg" muted loop playsinline preload="none" aria-label="Two people talk at a garden table. The camera pulls back to the Earth, which turns into golden code and then into a galaxy"></video>
+<div><h3>From a garden table to a galaxy</h3>
+<p>The first seconds are the real interview. Then four AI clips take over, each one starting where the last one ended.</p>
+<p>They add up to 20 seconds and play in less than six.</p>
+<p><a href="#case-galaxy">How I solved it</a></p></div>
+</article>
+<article class="shot" data-n="Robot" data-k="left">
+<video src="media/robot.mp4" poster="media/robot.jpg" muted loop playsinline preload="none" aria-label="A smiling robot passes its tests while an eye watches. The eye switches off and the robot turns red and angry"></video>
+<div><h3>An AI that behaves while it is watched</h3>
+<p>A robot passes every test under an open eye. The eye switches off, and the robot changes.</p>
+<p>The eye goes first, so you know the reason before you see the turn.</p></div>
+</article>
+<article class="shot" data-n="Studio brain" data-k="zoom">
+<video src="media/studio.mp4" poster="media/studio.jpg" muted loop playsinline preload="none" aria-label="Two people sit at a table. The dark brick wall behind them opens and a large glowing brain comes out"></video>
+<div><h3>A brain through the studio wall</h3>
+<p>The guest explains how to read signals in the brain, and one breaks through the wall behind him.</p>
+<p>Magnific generated it from the first frame of the real shot. Both people are masked back on top, so they stay real.</p></div>
+</article>
+<article class="shot" data-n="Real sources" data-k="glitch">
+<video src="media/proof.mp4" poster="media/proof.jpg" muted loop playsinline preload="none" aria-label="A biography, scientific papers and a BBC headline appear on screen while key words are highlighted in yellow"></video>
+<div><h3>Introductions you can check</h3>
+<p>The narrator makes a claim and the screen shows where it comes from: a biography, a paper, a headline.</p>
+<p>The marker lands on the words that matter. The narrator is an ElevenLabs voice.</p>
+<p><a href="#case-intro">How I solved it</a></p></div>
+</article>
+<article class="shot" data-n="Paper cuts" data-k="up">
+<video src="media/collage.mp4" poster="media/collage.jpg" muted loop playsinline preload="none" aria-label="Paper dolls are cut apart, a statue is blindfolded with red tape, a wave rises and figures fall towards a torn net"></video>
+<div><h3>Cutting costs without a safety net</h3>
+<p>Scissors, a government building, a blindfolded statue, a wave and a torn net, joined in one continuous camera move.</p>
+<p>It took four versions. The rule that fixed it: only one thing to look at in each moment.</p>
+<p><a href="#case-paper">How I solved it</a></p></div>
+</article>
+<article class="shot" data-n="Proteins" data-k="zoom">
+<video src="media/proteins.mp4" poster="media/proteins.jpg" muted loop playsinline preload="none" aria-label="Scattered atoms assemble into a protein helix while a counter reaches 200 million"></video>
+<div><h3>200 million proteins</h3>
+<p>Loose atoms assemble into a helix as the counter climbs. When the camera pulls back, the helix is one among many.</p>
+<p>The helix has 26 residues, with its backbone, side chains and double bonds drawn in.</p></div>
+</article>
+<article class="shot" data-n="Control" data-k="glitch">
+<video src="media/control.mp4" poster="media/control.jpg" muted loop playsinline preload="none" aria-label="Floating dashboards collapse into a red network that is caught inside a golden cube"></video>
+<div><h3>Losing control, and getting it back</h3>
+<p>A ring of dashboards breaks into a red network, which ends up held inside a golden cube.</p>
+<p>The sound drives the picture. Each click in the audio lights a dot, and each glitch bends the image on the same frame.</p></div>
+</article>
+<article class="shot" data-n="One take" data-k="spin">
+<video src="media/brain.mp4" poster="media/brain.jpg" muted loop playsinline preload="none" aria-label="A glowing line drawing of a brain bursts into particles, which become robots and then a human face"></video>
+<div><h3>Eight seconds without a cut</h3>
+<p>A brain bursts into particles, the particles become robots, and one robot turns into a human face.</p>
+<p>The depth comes from overlapping lines and layers, with no gradients.</p></div>
+</article>
+<article class="shot" data-n="Globe" data-k="left">
+<video src="media/globe.mp4" poster="media/globe.jpg" muted loop playsinline preload="none" aria-label="A pause button opens into a dotted globe, with lines spreading out from one country"></video>
+<div><h3>If one country pauses, another one leads</h3>
+<p>A pause button opens into a globe made of about a thousand points. Lines spread from one country to the rest.</p>
+<p>The cities and arcs stay attached to the globe as it turns, so I can change the camera without redrawing them.</p></div>
+</article>
+</div>
+<div class="strip" role="group" aria-label="Projects"></div>
+</div>
+</section>
+
+<section class="g light" id="cases">
+<h2 class="gl" data-t="Four problems and how I solved them">Four problems and how I solved them</h2>
+<p>What was wrong, what I tried and how it ended, including the versions that did not work.</p>
+<article class="case" id="case-galaxy">
+<h3>Getting from a garden table to a galaxy</h3>
+<div class="fig f5"><figure><img src="media/c1a.jpg" alt="Two people talking at a garden table" width="800" height="450" loading="lazy"><figcaption>The real interview</figcaption></figure><figure><img src="media/c1b.jpg" alt="The house seen from outside as the camera pulls back" width="800" height="450" loading="lazy"><figcaption>AI: out of the garden</figcaption></figure><figure><img src="media/c1c.jpg" alt="The Earth from space" width="800" height="450" loading="lazy"><figcaption>AI: into orbit</figcaption></figure><figure><img src="media/c1d.jpg" alt="The Earth drawn in golden code" width="800" height="450" loading="lazy"><figcaption>AI: the Earth as code</figcaption></figure><figure><img src="media/c1e.jpg" alt="A golden galaxy" width="800" height="450" loading="lazy"><figcaption>AI: the galaxy</figcaption></figure></div>
+<dl><div><dt>Problem</dt><dd>Nick Bostrom describes an AI that turns the planet into a giant computer, and then the rest of the universe. He says it at a garden table. The picture had to travel as far as the sentence.</dd></div><div><dt>Approach</dt><dd>Start on the real footage, so that viewers trust it, and keep pulling back without a visible cut.</dd></div><div><dt>What I did</dt><dd>The first AI clip starts on a frame of the real interview, and each one picks up where the last one ended. I joined all four in Premiere Pro and sped up 20 seconds to less than six.</dd></div><div><dt>Result</dt><dd>It plays as one move. The trailer opens an episode with about 189,600 views, and viewers praised its edit in both languages.</dd></div></dl>
+<p class="rol"><b>My part:</b> idea, AI clips and edit. <b>Tools:</b> Seedance in Magnific, Premiere Pro.</p>
+</article>
+<article class="case" id="case-intro">
+<h3>Introducing a guest in under 20 seconds</h3>
+<div class="fig f3"><figure><img src="media/c2a.jpg" alt="First version: paper cutouts of an award page on a dark background" width="800" height="450" loading="lazy"><figcaption>Version 1: paper cutouts</figcaption></figure><figure><img src="media/c2b.jpg" alt="Final version: the guest on a conference stage with the words A world leader in machine learning" width="800" height="450" loading="lazy"><figcaption>Version 5: the guest on stage</figcaption></figure><figure><img src="media/c2c.jpg" alt="A BBC headline with the words wiping out human race highlighted in yellow" width="800" height="450" loading="lazy"><figcaption>Next trailer, same format</figcaption></figure></div>
+<dl><div><dt>Problem</dt><dd>Many viewers have never heard of the guest. The narrator has a few seconds to give them a reason to listen.</dd></div><div><dt>Approach</dt><dd>My first version was a collage of paper cutouts. In review it was clear that there was too much paper and that the guest looked small. So I started again from what could prove each claim.</dd></div><div><dt>What I did</dt><dd>I replaced the cutouts with footage of the guest on stage and with documents: an award, a paper, a headline. The marker lands on each phrase as the narrator says it.</dd></div><div><dt>Result</dt><dd>It took five versions in two days. The format carried over to the next trailer, and viewers can look up what they see on screen.</dd></div></dl>
+<p class="rol"><b>My part:</b> direction, references and corrections. Claude wrote the After Effects scripts. <b>Tools:</b> After Effects, ElevenLabs, Premiere Pro.</p>
+</article>
+<article class="case" id="case-paper">
+<h3>Drawing a sentence with nothing to film</h3>
+<div class="fig f4"><figure><img src="media/c3a.jpg" alt="Version 1: small line drawings of a dome and falling figures" width="800" height="450" loading="lazy"><figcaption>Version 1: separate drawings</figcaption></figure><figure><img src="media/c3b.jpg" alt="Version 2: a wave, a government building, a statue and a date on screen together" width="800" height="450" loading="lazy"><figcaption>Version 2: everything at once</figcaption></figure><figure><img src="media/c3c.jpg" alt="Version 3: a wave with the date partly behind it" width="800" height="450" loading="lazy"><figcaption>Version 3: no cuts, but the date hits the wave</figcaption></figure><figure><img src="media/c3d.jpg" alt="Version 4: the date and the wave, each with its own space" width="800" height="450" loading="lazy"><figcaption>Version 4: one thing at a time</figcaption></figure></div>
+<dl><div><dt>Problem</dt><dd>In ten seconds the guest goes from companies cutting costs, to governments that do not notice, to missing safety nets. There is nothing to film.</dd></div><div><dt>Approach</dt><dd>Turn each idea into one object, and let each object lead to the next so that the camera never has to cut.</dd></div><div><dt>What I did</dt><dd>Version 1 was line drawings. Version 2 became a paper collage, version 3 removed every cut, and version 4 cleared the frame. These four stills are the same second of each one.</dd></div><div><dt>Result</dt><dd>The final shot runs 9.7 seconds in one camera move. It also left me a rule that I use on every animation: one thing to look at in each moment.</dd></div></dl>
+<p class="rol"><b>My part:</b> idea, visual reference and corrections. Claude wrote the After Effects scripts. <b>Tools:</b> After Effects, Premiere Pro.</p>
+</article>
+<article class="case" id="case-vertical">
+<h3>Fitting a wide trailer on a phone</h3>
+<div class="fig fv"><figure><img src="media/c4a.jpg" alt="Vertical test: the guest's head is cut off at the edge" width="480" height="853" loading="lazy"><figcaption>Without the rules</figcaption></figure><figure><img src="media/c4b.jpg" alt="Final vertical: the whole head is in frame" width="480" height="853" loading="lazy"><figcaption>Final</figcaption></figure><figure><img src="media/c4c.jpg" alt="Vertical test: the guest's face runs out of the frame" width="480" height="853" loading="lazy"><figcaption>Without the rules</figcaption></figure><figure><img src="media/c4d.jpg" alt="Final vertical: the whole face is in frame, with the caption below" width="480" height="853" loading="lazy"><figcaption>Final</figcaption></figure></div>
+<dl><div><dt>Problem</dt><dd>Crop a wide trailer for a phone and it breaks. Heads get cut off, captions land on faces and the camera shows behind the animations.</dd></div><div><dt>Approach</dt><dd>Plan and test the framing before touching the edit.</dd></div><div><dt>What I did</dt><dd>I set the rules: whole head in frame, captions below the chin, animations never cropped. Scripts then measure every head and list each error. When a camera edge still got through on one trailer, I added a second check on the exported file.</dd></div><div><dt>Result</dt><dd>A test version without the rules had 38 errors, and the planned one had none. I have used it for six vertical versions of three trailers.</dd></div></dl>
+<p class="rol"><b>My part:</b> rules, corrections and final review. Claude wrote the scripts. <b>Tools:</b> Premiere Pro, Python, MediaPipe.</p>
+</article>
+</section>
+
+<section class="g res" id="results">
+<div class="big"><b>1,017,037</b><h2>views on the four episodes that open with these trailers</h2></div>
+<div class="two">
+<table><caption class="vh">YouTube views of each episode, with links</caption><thead><tr><th scope="col">Watch the episode</th><th scope="col">English</th><th scope="col">Spanish</th></tr></thead><tbody><tr><th scope="row">Zoubin Ghahramani<span>Google DeepMind</span></th><td><a href="https://www.youtube.com/watch?v=X8_CUg8pMuI">216,650</a></td><td><a href="https://www.youtube.com/watch?v=Nr7_DFd9hZg">222,386</a></td></tr><tr><th scope="row">Martin Rees<span>Astrophysicist</span></th><td><a href="https://www.youtube.com/watch?v=naFxg3eiiaY">60,917</a></td><td><a href="https://www.youtube.com/watch?v=mN7T3gpfml4">154,469</a></td></tr><tr><th scope="row">Nick Bostrom<span>Philosopher</span></th><td><a href="https://www.youtube.com/watch?v=FxhOdrmVXKQ">66,461</a></td><td><a href="https://www.youtube.com/watch?v=ER2Aq3M7xMA">123,150</a></td></tr><tr><th scope="row">Tyler Cowen<span>Economist</span></th><td><a href="https://www.youtube.com/watch?v=luMcHzixR9U">77,782</a></td><td><a href="https://www.youtube.com/watch?v=ct0wBVFdry4">95,222</a></td></tr></tbody></table>
+<div><blockquote>“Let's take a minute to appreciate the editing of that intro.”<cite>YouTube comment on the Nick Bostrom episode</cite></blockquote>
+<p>On the Spanish channel, viewers said that it looked like a documentary and that the edit stood out from the rest.</p>
+<p class="nota">Views belong to the full episodes of the Inteligencia Artificial podcast. Counted on YouTube on 22 December 2026.</p></div>
+</div>
+</section>
+
+<section class="g light" id="process">
+<h2 class="gl" data-t="How I work with AI">How I work with AI</h2>
+<p>In one 18-day stretch I finished three trailers in English and Spanish, each in horizontal and vertical. Every correction I make becomes a rule for the next one.</p>
+<div class="nums"><div><b>3</b><span>trailers</span></div><div><b>12</b><span>finished versions</span></div><div><b>18</b><span>days</span></div></div>
+<div class="step"><b>Find the story</b><p><em>Me</em>I choose the hook, what is at stake and the closing question, and cut the speech in Premiere.</p><p><em>AI</em>Whisper transcribes an hour of audio in one to two minutes. Claude reads all of it and suggests options.</p></div>
+<div class="step"><b>Make the shots</b><p><em>Me</em>I set the idea, the references and the limits, then correct each version.</p><p><em>AI</em>Seedance and Magnific generate the realistic shots. Claude writes the After Effects scripts for the drawn ones.</p></div>
+<div class="step"><b>Caption</b><p><em>Me</em>I adjust position, size and emphasis until each phrase reads well.</p><p><em>AI</em>Scripts time every word in both languages and apply the rules from earlier trailers.</p></div>
+<div class="step"><b>Check</b><p><em>Me</em>I watch the whole file and decide if it is ready for the team.</p><p><em>AI</em>Scripts measure faces, captions and cuts, and list every error before I export.</p></div>
+<h3 class="th">Tools</h3>
+<dl class="tools">
+<div><dt>Video and images</dt><dd>Magnific, Seedance, Midjourney, Runway, Pika, ChatGPT</dd></div>
+<div><dt>Voice and music</dt><dd>ElevenLabs, Suno, Adobe Podcast</dd></div>
+<div><dt>Scripts and analysis</dt><dd>Claude, ChatGPT, Kimi, Whisper, MediaPipe, Python</dd></div>
+<div><dt>Editing and motion</dt><dd>After Effects, Premiere Pro, FFmpeg</dd></div>
+</dl>
+</section>
+
+<section class="g about" id="about">
+<div class="me">
+<h2 class="gl" data-t="Graphic design first, then motion, then AI">Graphic design first, then motion, then AI</h2>
+<div>
+<p>I studied Visual Communication Design in Havana and taught graphic design there, at ISDi, for four years. In Barcelona I did two postgraduate degrees at BAU, in graphic design and motion design, and a UX/UI bootcamp at Ironhack.</p>
+<p>Today I edit video for Inteligencia Artificial, mostly interviews about AI, science, music and economics.</p>
+<p>I work in Spanish and English (C2, EF SET 83/100) and have basic French (A2).</p>
+<div class="cv"><a class="btn" href="cv/July_Diaz_Suarez_CV_EN.pdf">CV in English</a><a class="btn" href="cv/July_Diaz_Suarez_CV_ES.pdf">CV en español</a></div>
+</div>
+</div>
+<ul class="car" id="car" aria-label="Career">
+<li style="--a:2025.75;--b:2026.97;--l:5;--c:#c3262c" class="r"><div><b>Inteligencia Artificial</b><span>Video editor, since October 2025</span></div></li>
+<li style="--a:2025.08;--b:2025.9;--l:4"><div><b>UCM Soluciones</b><span>Marketing graphic designer<i>, 2025</i></span></div></li>
+<li style="--a:2024.17;--b:2025.3;--l:3"><div><b>Cognivium</b><span>Graphic designer, 2024–2025</span></div></li>
+<li style="--a:2023.08;--b:2024.8;--l:4"><div><b>Manatís</b><span>Graphic designer<i>, 2023–2024</i></span></div></li>
+<li style="--a:2022.75;--b:2023.5;--l:0;--c:#8fa7a3"><div><b>BAU, Barcelona</b><span>Postgraduate degrees, graphic and motion design, 2022–2023</span></div></li>
+<li style="--a:2021;--b:2023.2;--l:3"><div><b>OM Studio</b><span>Graphic designer, 2021–2023</span></div></li>
+<li style="--a:2019.67;--b:2024.8;--l:2"><div><b>Freelance, from Cuba</b><span>Audiovisual designer, 2019–2024</span></div></li>
+<li style="--a:2018.67;--b:2022.9;--l:1;--c:#8fa7a3"><div><b>ISDi, Havana</b><span>Graphic design teacher, 2018–2022</span></div></li>
+<li style="--a:2018.67;--b:2019.4;--l:3"><div><b>OneTouch</b><span>Graphic designer<i>, 2018–2019</i></span></div></li>
+<li style="--a:2013.67;--b:2018.5;--l:0;--c:#8fa7a3"><div><b>University of Havana</b><span>Visual communication design, 2013–2018</span></div></li>
+</ul>
+</section>
+
+<section class="g contact" id="contact">
+<h2>Have an idea that is hard to film?</h2>
+<a class="mail" data-u="julydiazsuarez92" data-d="gmail.com">Email me</a>
+<div class="row"><button class="btn" id="copy" type="button">Copy email</button><a href="https://www.linkedin.com/in/july-d%C3%ADaz-su%C3%A1rez-178125158">LinkedIn</a></div>
+</section>
+</main>
+<footer class="g">Interviews and press material belong to their owners.</footer>
+<button class="btn" id="snd" type="button">Turn sound on</button>
+
+<script src="media/data.js"></script>
+<script>
+{
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* Name: each letter widens as it lands */
+const nm=$('#name'),txt=nm.textContent;nm.setAttribute('aria-label',txt);
+let li=0;nm.innerHTML=txt.split(' ').map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>`<span style="--i:${li++}">${c}</span>`).join('')+'</span>').join(' ');
+
+/* Email is assembled here so that simple spam bots do not find it */
+const ma=$('.mail'),em=ma.dataset.u+'@'+ma.dataset.d;ma.href='mailto:'+em;ma.textContent=em;
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(em);e.target.textContent='Copied'}catch{e.target.textContent='Select it above'}setTimeout(()=>e.target.textContent='Copy email',1800)};
+
+/* ---------- Particles ---------- */
+(()=>{
+ const cv=$('#dots'),gl=cv.getContext('webgl',{alpha:false,antialias:false});if(!gl)return;
+ const N=D.n,sh=D.shapes.map(b=>{const u=new Uint16Array(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer);return Float32Array.from(u,v=>v/32767-1)});
+ const rnd=new Float32Array(N*4);for(let i=0;i<N*4;i++)rnd[i]=Math.random();
+ for(let i=0;i<N;i++)if(rnd[i*4+3]>.93){const x=(Math.random()-.5)*3.4,y=(Math.random()-.5)*1.9;sh.forEach(s=>{s[i*2]=x;s[i*2+1]=y})}
+ const vs=`attribute vec2 a,b;attribute vec4 r;uniform float m,T,q,px,sc,I;uniform vec2 R,M,C;varying float v;varying float w;
+ void main(){float d=clamp(m*1.7-r.x*.7,0.,1.),e=d*d*(3.-2.*d),k=sin(3.14159*e);vec2 p=mix(a,b,e);float an=r.y*6.2832+e*2.4;
+ p+=k*(.1+.55*r.z*r.z)*vec2(cos(an),sin(an));
+ p+=(1.-I)*(.3+1.6*r.z)*vec2(cos(an*3.),sin(an*3.));
+ p+=.003*vec2(sin(T*1.3+r.y*40.),cos(T*1.1+r.z*40.));
+ p+=normalize(p+vec2(.001))*q*(.5+2.6*r.w);
+ vec2 s=C+p*sc,g=s-M;float l=length(g);s+=g/max(l,1.)*exp(-l*l/(2.*sc*sc*.028))*sc*.17*(.35+r.w);
+ gl_Position=vec4(s.x/R.x*2.-1.,1.-s.y/R.y*2.,0,1);gl_PointSize=px*(1.5+2.6*r.w*r.w)*(1.+k*.9);v=r.y;w=(r.w>.93?.35:1.)*(1.-.5*q);}`;
+ const fs=`precision mediump float;varying float v;varying float w;void main(){float d=length(gl_PointCoord-.5)*2.,a=smoothstep(1.,.15,d)*w*.85;vec3 c=mix(vec3(1.,.74,.36),vec3(1.,.95,.78),v);gl_FragColor=vec4(c*a,a);}`;
+ const pr=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(pr,o)}
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(pr));return}gl.useProgram(pr);
+ const buf=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b},bs=sh.map(buf),br=buf(rnd);
+ const at=(n,b,z)=>{const l=gl.getAttribLocation(pr,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,z,gl.FLOAT,false,0,0)};at('r',br,4);
+ const U=n=>gl.getUniformLocation(pr,n),u=Object.fromEntries(['m','T','q','px','sc','I','R','M','C'].map(n=>[n,U(n)]));
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.clearColor(.0784,.0784,.0784,1);
+ let W,H,dp,k=0,m=0,hold=0,last=0,on=true,mx=-9999,my=-9999,tx=-9999,ty=-9999,t0=performance.now();
+ const size=()=>{dp=Math.min(devicePixelRatio||1,2);W=cv.width=cv.clientWidth*dp;H=cv.height=cv.clientHeight*dp;gl.viewport(0,0,W,H)};
+ const HOLD=2.6,MORPH=1.7;
+ function draw(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!calm){hold+=dt;if(hold>HOLD){m=(hold-HOLD)/MORPH;if(m>=1){m=0;hold=0;k=(k+1)%sh.length}}}
+  mx+=(tx-mx)*.18;my+=(ty-my)*.18;
+  const top=cv.clientHeight,q=calm?0:clamp(scrollY/top*1.25,0,1.4),sc=Math.min(H*.66,W/1.62),I=calm?1:1-Math.pow(1-clamp((now-t0)/1700,0,1),3);
+  at('a',bs[k],2);at('b',bs[(k+1)%sh.length],2);
+  gl.uniform1f(u.m,m);gl.uniform1f(u.T,now/1000);gl.uniform1f(u.q,q*q);gl.uniform1f(u.px,Math.max(1,sc/dp/520)*dp);gl.uniform1f(u.sc,sc);gl.uniform1f(u.I,I);gl.uniform2f(u.R,W,H);gl.uniform2f(u.M,mx*dp,my*dp);gl.uniform2f(u.C,W/2,H*(W<H?.4:.39));
+  gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,N);
+  if(on&&!calm)requestAnimationFrame(draw)}
+ size();addEventListener('resize',()=>{size();if(calm)draw(performance.now())});
+ const he=$('.hero');
+ he.addEventListener('pointermove',e=>{if(tx<-999){mx=e.clientX;my=e.clientY+scrollY}tx=e.clientX;ty=e.clientY+scrollY});he.addEventListener('pointerleave',()=>{tx=ty=mx=my=-9999});
+ he.addEventListener('click',e=>{if(!e.target.closest('a')&&hold<HOLD)hold=HOLD});
+ new IntersectionObserver(([e])=>{const w=on;on=e.isIntersecting;if(on&&!w){last=performance.now();requestAnimationFrame(draw)}}).observe(he);
+ requestAnimationFrame(t=>{last=t0=t;draw(t)});
+})();
+
+/* ---------- Sound: every video is heard once, then loops silently ---------- */
+const snd=$('#snd'),rv=$('#rv'),big=$('#big'),pp=$('#pp'),work=$('#work'),shots=$$('.shot'),sv=shots.map(s=>s.querySelector('video')),vids=[rv,...sv];
+let want=true,open=false,cur=null,held=false;
+const paint=()=>{const s=want&&open;snd.textContent=s?'Turn sound off':'Turn sound on';big.hidden=!rv.muted&&!rv.paused||held;big.style.display=big.hidden?'none':'';pp.textContent=rv.paused?'Play':'Pause'};
+const quiet=v=>{v.muted=true;v.loop=true;v.play().catch(()=>{});paint()};
+const loud=(v,from=0)=>{v.muted=false;v.loop=false;if(from!==null)v.currentTime=from;v.play().then(()=>{open=true;paint()}).catch(e=>{if(e.name==='NotAllowedError'){open=false;quiet(v)}paint()})};
+const hear=v=>{vids.forEach(o=>{if(o!==v&&!o.paused){o.pause();o.muted=true}});cur=v;if(v===rv)held=false;v.preload='auto';want?loud(v):quiet(v)};
+vids.forEach(v=>v.addEventListener('ended',()=>{if(v===cur)quiet(v)}));
+sv.forEach(v=>v.addEventListener('click',()=>{want=true;hear(v)}));
+const toggle=()=>{if(rv.paused){held=false;want=true;cur=rv;loud(rv,null)}else if(rv.muted){want=true;hear(rv)}else{held=true;rv.pause()}paint()};
+rv.addEventListener('click',toggle);big.addEventListener('click',()=>{want=true;hear(rv)});
+pp.addEventListener('click',()=>{if(rv.paused)toggle();else{held=true;rv.pause();paint()}});
+['play','pause','volumechange'].forEach(e=>rv.addEventListener(e,paint));
+snd.addEventListener('click',()=>{if(want&&open){want=false;if(cur)quiet(cur)}else{want=true;if(cur)loud(cur)}paint()});
+/* Browsers block sound until the first click or key press on the page */
+const first=e=>{if(want&&!open&&cur&&!(e.target.closest&&e.target.closest('#snd,#big,#pp,#tl,video,a')))loud(cur)};
+if(!calm){document.addEventListener('click',first);document.addEventListener('keydown',first)}
+$('#go').addEventListener('click',()=>{want=true;hear(rv)});
+
+/* ---------- Reel timeline ---------- */
+const tl=$('#tl'),v1=$('.v1'),a1=$('.a1'),ph=$('.ph'),tc=$('#tc'),cn=$('#cn'),beat=$('.beat'),L=D.len;
+const cl=D.clips.map(([a,d,n],i)=>{const e=document.createElement('i');e.title=n;e.style.left=a/L*100+'%';e.style.width=d/L*100+'%';v1.append(e);return e});
+function lay(){const h=v1.clientHeight,w=h*16/9;cl.forEach((e,i)=>{const cw=e.clientWidth;e.style.backgroundSize=`${w*10}px ${h*D.rows}px`;e.style.backgroundPosition=`${-(i%10)*w-Math.max(0,(w-cw)/2)}px ${-Math.floor(i/10)*h}px`});wave()}
+let ci=-1,ck=-1;
+function wave(t=rv.currentTime){const dp=Math.min(devicePixelRatio||1,2),w=a1.width=a1.clientWidth*dp,h=a1.height=a1.clientHeight*dp,x=a1.getContext('2d'),n=D.peaks.length,s=w/n,p=t/L*n;
+ for(let i=0;i<n;i++){const y=Math.max(1,D.peaks[i]/99*h*.94);x.fillStyle=i<p?'#f3d58a':'#5b5853';x.fillRect(i*s,(h-y)/2,Math.max(1,s*.62),y)}}
+function tick(){const t=rv.currentTime,i=Math.max(0,D.clips.findLastIndex(c=>c[0]<=t+.02));
+ ph.style.left=t/L*100+'%';if(i!==ci){cl[ci]?.classList.remove('on');cl[i].classList.add('on');ci=i;cn.textContent=D.clips[i][2]}
+ tc.textContent='00:'+String(Math.floor(t)).padStart(2,'0')+':'+String(Math.floor(t%1*25)).padStart(2,'0');
+ tl.setAttribute('aria-valuenow',Math.round(t));tl.setAttribute('aria-valuetext',Math.round(t)+' seconds, '+D.clips[i][2]);
+ let j=D.kicks.findLastIndex(k=>k[0]<=t),k=j<0||calm?0:Math.exp(-(t-D.kicks[j][0])*8)*D.kicks[j][1];
+ beat.style.setProperty('--k',rv.paused?0:k.toFixed(3));wave(t)}
+const loop=()=>{if(rv.paused)return tick();tick();requestAnimationFrame(loop)};
+rv.addEventListener('play',()=>requestAnimationFrame(loop));rv.addEventListener('seeked',tick);
+const seek=x=>{const r=tl.getBoundingClientRect(),t=clamp((x-r.left)/r.width,0,.999)*L;held=false;want=true;if(cur!==rv)hear(rv);rv.currentTime=t;if(rv.paused||rv.muted)loud(rv,null)};
+const snap=x=>{const r=tl.getBoundingClientRect(),t=(x-r.left)/r.width*L,c=D.clips.findLast(c=>c[0]<=t);return c?r.left+(c[0]+.02)/L*r.width:x};
+let drag=false,dx=0;
+tl.addEventListener('pointerdown',e=>{drag=true;dx=e.clientX;tl.setPointerCapture(e.pointerId)});
+tl.addEventListener('pointermove',e=>{if(drag&&Math.abs(e.clientX-dx)>4){dx=-9999;seek(e.clientX)}});
+tl.addEventListener('pointerup',e=>{if(drag&&dx!==-9999)seek(snap(e.clientX));drag=false});tl.addEventListener('pointercancel',()=>drag=false);
+tl.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const n=clamp(ci+d,0,cl.length-1);rv.currentTime=D.clips[n][0]+.02;if(rv.paused)tick()});
+
+/* ---------- Work: scroll changes project with an edit transition ---------- */
+const mq=matchMedia('(min-width:1000px) and (min-height:560px) and (hover:hover)'),bar=$('.strip');let stage=false,idx=0;
+work.style.setProperty('--n',shots.length);
+const btns=shots.map((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span></span>';b.firstChild.textContent=s.dataset.n;b.onclick=()=>scrollTo({top:work.offsetTop+(i+.5)*.78*innerHeight,behavior:'instant'});bar.append(b);return b});
+const E='cubic-bezier(.6,0,.15,1)';
+const FX={
+ left:d=>[[{transform:'none',filter:'blur(0)'},{transform:`translateX(${-75*d}%) skewX(${6*d}deg)`,filter:'blur(18px)'}],[{transform:`translateX(${75*d}%) skewX(${6*d}deg)`,filter:'blur(18px)'},{transform:'none',filter:'blur(0)'}]],
+ up:d=>[[{transform:'none',filter:'blur(0)'},{transform:`translateY(${-85*d}%) scaleY(1.2)`,filter:'blur(16px)'}],[{transform:`translateY(${85*d}%) scaleY(1.2)`,filter:'blur(16px)'},{transform:'none',filter:'blur(0)'}]],
+ zoom:d=>[[{transform:'scale(1)',filter:'blur(0)',opacity:1},{transform:`scale(${d>0?2.1:.5})`,filter:'blur(14px)',opacity:0}],[{transform:`scale(${d>0?.5:2.1})`,filter:'blur(14px)',opacity:0},{transform:'scale(1)',filter:'blur(0)',opacity:1}]],
+ spin:d=>[[{transform:'none',filter:'blur(0)',opacity:1},{transform:`rotate(${-28*d}deg) scale(1.7)`,filter:'blur(16px)',opacity:0}],[{transform:`rotate(${28*d}deg) scale(1.7)`,filter:'blur(16px)',opacity:0},{transform:'none',filter:'blur(0)',opacity:1}]],
+ glitch:()=>[[{clipPath:'inset(0)'},{clipPath:'inset(0 0 60% 0)',transform:'translateX(-5%)',offset:.3},{clipPath:'inset(55% 0 10% 0)',transform:'translateX(7%)',offset:.6},{clipPath:'inset(100% 0 0 0)'}],[{clipPath:'inset(40% 0 45% 0)',transform:'translateX(9%)',filter:'saturate(3) hue-rotate(60deg)'},{clipPath:'inset(8% 0 55% 0)',transform:'translateX(-6%)',filter:'saturate(3) hue-rotate(-60deg)',offset:.3},{clipPath:'inset(20% 0 0 0)',transform:'translateX(3%)',filter:'none',offset:.65},{clipPath:'inset(0)',transform:'none',filter:'none'}]]};
+function cut(n){const o=shots[idx],s=shots[n],d=n>idx?1:-1,k=(d>0?s:o).dataset.k;shots.forEach(x=>{x.getAnimations().forEach(a=>a.cancel());x.classList.remove('out','on')});
+ idx=n;s.classList.add('on');o.classList.add('out');const g=k==='glitch',op={duration:g?380:460,easing:g?'steps(1,end)':E},[fo,fi]=FX[k](d);
+ o.animate(fo,{...op,fill:'forwards'}).finished.then(a=>{o.classList.remove('out');a.cancel()}).catch(()=>{});s.animate(fi,op);
+ btns.forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));if(sv[n+1])sv[n+1].preload='auto'}
+function mode(){stage=mq.matches&&!calm;work.classList.toggle('cut',stage);shots.forEach((s,i)=>{s.classList.toggle('on',stage&&i===idx);s.classList.remove('out')});if(stage)btns[idx].setAttribute('aria-current','true')}
+
+/* ---------- One scroll handler decides what plays ---------- */
+function view(){
+ const H=innerHeight;let v=null;
+ if(stage){const r=work.getBoundingClientRect(),p=-r.top/(.78*H),n=clamp(Math.floor(p),0,shots.length-1);
+  if(n!==idx)cut(n);btns.forEach((b,i)=>{b.style.setProperty('--p',i<n?1:i>n?0:clamp(p-n,0,1).toFixed(3));b.style.color=i<n?'#fff':''});
+  const inn=r.top<H*.35&&r.bottom>H*.65;if(inn)v=sv[idx];snd.classList.toggle('up',inn)}
+ if(!v){let b=.5;(stage?[rv]:vids).forEach(o=>{const r=o.getBoundingClientRect(),a=(Math.min(r.bottom,H)-Math.max(r.top,0))/Math.min(r.height,H);if(a>=b){b=a+.001;v=o}})}
+ snd.classList.toggle('no',!v);
+ if(calm)return;
+ if(v&&v!==cur){if(!(v===rv&&held))hear(v);else cur=v}
+ else if(!v&&cur){const r=cur.getBoundingClientRect();if(stage&&cur!==rv||r.bottom<H*.2||r.top>H*.8){cur.pause();cur.muted=true;cur=null;paint()}}}
+let q=false;const ask=()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;view()})}};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',()=>{mode();lay();ask()});mq.addEventListener('change',()=>{mode();ask()});
+if(calm){vids.forEach(v=>{v.muted=false;v.loop=false;v.controls=true;v.preload='metadata'});snd.hidden=true;snd.style.display='none';big.remove()}
+mode();lay();tick();paint();view();
+/* Direct links to a section: the Work stage changes the page height, so go there once everything is in place */
+addEventListener('load',()=>{const h=document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView({behavior:'instant'})});
+
+/* ---------- Career ---------- */
+const car=$('#car');for(let y=2013;y<2027;y+=1){const l=document.createElement('li');l.className='yr';l.setAttribute('aria-hidden','true');l.style.setProperty('--a',y);l.textContent=y;car.append(l)}
+const now=document.createElement('li');now.className='now';now.setAttribute('aria-hidden','true');now.innerHTML='<span></span>';car.append(now);
+const yr=f=>{now.style.left=f*100+'%';now.firstChild.textContent=Math.min(2026,Math.floor(2013+f*14))};yr(13.97/14);
+car.addEventListener('pointermove',e=>{const r=car.getBoundingClientRect();yr(clamp((e.clientX-r.left)/r.width,0,.998))});car.addEventListener('pointerleave',()=>yr(13.97/14));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.2});$$('.gl,.fig').forEach(e=>io.observe(e));io.observe(car);
+}
+</script>
+</body>
+</html>
